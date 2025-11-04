@@ -92,14 +92,6 @@ def get_claude_prediction(prompt_text: str, image_url: str, model_name = "claude
         return ""
 
 def get_gigachat_prediction(prompt_text: str, image_url: str = None, model_id = "GigaChat-2-Pro") -> str:
-    """
-    Получает предсказание от GigaChat. Поддерживает режим с изображением и без него.
-    
-    Args:
-        prompt_text: текст промпта
-        image_url: URL изображения (опционально, если None - текстовый режим)
-        model_id: ID модели GigaChat
-    """
     credentials = os.environ.get("GIGACHAT_CREDENTIALS")
     if not credentials: raise ValueError("Не найдена переменная окружения GIGACHAT_CREDENTIALS")
 
@@ -111,7 +103,6 @@ def get_gigachat_prediction(prompt_text: str, image_url: str = None, model_id = 
     
     file_id = None
     
-    # Если передан URL изображения, загружаем его
     if image_url is not None:
         try:
             response = requests.get(image_url)
@@ -125,7 +116,8 @@ def get_gigachat_prediction(prompt_text: str, image_url: str = None, model_id = 
             uploaded_file = giga.upload_file(open("image.jpg", "rb"))
             file_id = uploaded_file.id_
         except Exception as e:
-            raise ValueError(f"Ошибка при загрузке изображения в GigaChat: {e}")
+            print(f"Ошибка при загрузке изображения в GigaChat: {e}")
+            return ""
 
     try:
         # Формируем сообщение
@@ -155,3 +147,8 @@ def get_gigachat_prediction(prompt_text: str, image_url: str = None, model_id = 
             except:
                 pass
         raise ValueError(f"Ошибка при получении предсказания от GigaChat: {e}")
+    
+
+
+
+

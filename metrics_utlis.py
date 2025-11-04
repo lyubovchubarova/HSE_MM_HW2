@@ -164,18 +164,6 @@ def calculate_clip_text_similarity(text1: str, text2: str) -> float:
 
 def llm_as_judge_evaluate(reference: str, candidate: str, task_description: str, 
                           judge_api_function) -> dict:
-    """
-    Использует LLM (GigaChat) как судью для оценки качества генерации.
-    
-    Args:
-        reference: эталонный текст
-        candidate: сгенерированный текст
-        task_description: описание задачи для контекста
-        judge_api_function: функция API для вызова судьи (например, get_gigachat_prediction)
-    
-    Returns:
-        dict с оценкой (score) от 1 до 5 и обоснованием (reasoning)
-    """
     
     prompt = f"""Ты эксперт по оценке качества текстов. Твоя задача - оценить качество сгенерированного текста по сравнению с эталоном.
 
@@ -205,7 +193,7 @@ def llm_as_judge_evaluate(reference: str, candidate: str, task_description: str,
         # Парсим оценку
         score_match = re.search(r"<score>(.*?)</score>", raw_response, re.IGNORECASE | re.DOTALL)
         reasoning_match = re.search(r"<reasoning>(.*?)</reasoning>", raw_response, re.IGNORECASE | re.DOTALL)
-            
+
         score_text = score_match.group(1).strip()
         # Извлекаем число из текста
         score_num = re.search(r'\d+', score_text)

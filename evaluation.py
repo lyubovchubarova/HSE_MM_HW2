@@ -251,9 +251,11 @@ if __name__ == "__main__":
         
         if args.task_name == "classification":
             summary_df['acc@1'] = summary_df['acc@1'].apply(lambda x: f"{x:.2%}")
+            summary_df['acc@1_ci'] = summary_df['acc@1_ci'].apply(lambda x: f"{x:.2%}")
             summary_df['acc@3'] = summary_df['acc@3'].apply(lambda x: f"{x:.2%}")
             summary_df['mrr'] = summary_df['mrr'].apply(lambda x: f"{x:.3f}")
             summary_df['f1_macro'] = summary_df['f1_macro'].apply(lambda x: f"{x:.3f}")
+            summary_df['f1_macro_ci'] = summary_df['f1_macro_ci'].apply(lambda x: f"{x:.3f}")
             print(summary_df[['acc@1', 'acc@3', 'mrr', 'f1_macro']])
         
         elif args.task_name in ["title_generation", "description_generation"]:
