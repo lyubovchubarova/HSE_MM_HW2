@@ -147,8 +147,6 @@ python evaluation.py --task-name title_generation --models gpt-4o,GigaChat --use
 python evaluation.py --task-name description_generation --models gpt-4o,GigaChat --use-llm-judge
 ```
 
-python evaluation.py --task-name classification --debug --debug-limit 300 --models gpt-4o,GigaChat 
-
 ## Метрики
 
 ### Метрики для классификации:
